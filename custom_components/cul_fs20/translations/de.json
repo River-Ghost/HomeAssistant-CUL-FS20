@@ -9,5 +9,14 @@
     },
     "error": { "cannot_connect": "Keine Antwort vom CUL. Port prüfen und sicherstellen, dass FHEM ihn nicht belegt." },
     "abort": { "already_configured": "Dieser Port ist bereits eingerichtet." }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "CUL FS20 Optionen",
+        "description": "Wenn aktiviert, wird jeder FS20-Taster, der zum ersten Mal empfangen wird, als Gerät angelegt. Schalte dies aus, sobald deine Taster eingerichtet sind, damit fremde Sender ignoriert werden.",
+        "data": { "auto_add": "Neue Taster automatisch hinzufügen" }
+      }
+    }
   }
 }

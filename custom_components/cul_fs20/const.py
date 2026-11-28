@@ -3,6 +3,7 @@
 DOMAIN = "cul_fs20"
 
 CONF_PORT = "port"
+CONF_AUTO_ADD = "auto_add"  # option: create devices for unknown buttons automatically
 DEFAULT_BAUDRATE = 9600
 RECONNECT_DELAY = 10  # seconds
 DEDUP_WINDOW = 0.3  # seconds, identical raw frames inside this window are ignored

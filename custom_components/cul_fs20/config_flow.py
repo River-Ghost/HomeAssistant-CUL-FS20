@@ -9,14 +9,20 @@ import serial_asyncio_fast
 import voluptuous as vol
 from serial.tools import list_ports
 
-from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
+from homeassistant.config_entries import (
+    ConfigEntry,
+    ConfigFlow,
+    ConfigFlowResult,
+    OptionsFlow,
+)
+from homeassistant.core import callback
 from homeassistant.helpers.selector import (
     SelectOptionDict,
     SelectSelector,
     SelectSelectorConfig,
 )
 
-from .const import CONF_PORT, DEFAULT_BAUDRATE, DOMAIN
+from .const import CONF_AUTO_ADD, CONF_PORT, DEFAULT_BAUDRATE, DOMAIN
 
 
 async def _probe(port: str) -> bool:
@@ -39,6 +45,11 @@ async def _probe(port: str) -> bool:
 
 class CulFs20ConfigFlow(ConfigFlow, domain=DOMAIN):
     VERSION = 1
+
+    @staticmethod
+    @callback
+    def async_get_options_flow(config_entry: ConfigEntry) -> OptionsFlow:
+        return CulFs20OptionsFlow()
 
     async def async_step_user(
         self, user_input: dict[str, Any] | None = None
@@ -68,4 +79,25 @@ class CulFs20ConfigFlow(ConfigFlow, domain=DOMAIN):
                 }
             ),
             errors=errors,
+        )
+
+
+class CulFs20OptionsFlow(OptionsFlow):
+    """Options: switch automatic device creation on/off."""
+
+    async def async_step_init(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        if user_input is not None:
+            return self.async_create_entry(data=user_input)
+        return self.async_show_form(
+            step_id="init",
+            data_schema=vol.Schema(
+                {
+                    vol.Required(
+                        CONF_AUTO_ADD,
+                        default=self.config_entry.options.get(CONF_AUTO_ADD, True),
+                    ): bool
+                }
+            ),
         )

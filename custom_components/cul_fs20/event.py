@@ -10,7 +10,7 @@ from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from . import CulConfigEntry
-from .const import DOMAIN, EVENT_TYPES, signal_device, signal_frame
+from .const import CONF_AUTO_ADD, DOMAIN, EVENT_TYPES, signal_device, signal_frame
 from .protocol import Fs20Frame, to_quaternary
 
 
@@ -35,6 +35,9 @@ async def async_setup_entry(
     @callback
     def _new_frame(frame: Fs20Frame) -> None:
         if frame.device_id in known:
+            return
+        if not entry.options.get(CONF_AUTO_ADD, True):
+            # Auto-add disabled: unknown buttons are ignored (bus event still fires)
             return
         known.add(frame.device_id)
         async_add_entities([CulFs20Button(entry, frame.device_id, frame)])

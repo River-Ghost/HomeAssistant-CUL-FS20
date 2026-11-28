@@ -9,5 +9,14 @@
     },
     "error": { "cannot_connect": "No answer from the CUL. Check the port and make sure it is not used by FHEM." },
     "abort": { "already_configured": "This port is already configured." }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "CUL FS20 options",
+        "description": "When enabled, every FS20 button that is received for the first time is added as a device. Turn this off once your buttons are set up, so that foreign transmitters are ignored.",
+        "data": { "auto_add": "Add new buttons automatically" }
+      }
+    }
   }
 }
