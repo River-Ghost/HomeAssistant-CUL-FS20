@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "CUL (868 MHz)",
+        "description": "Wähle den seriellen Port deines CUL. Stelle sicher, dass FHEM (oder ein anderes Programm) den Port nicht verwendet.",
+        "data": { "port": "Serieller Port" }
+      }
+    },
+    "error": { "cannot_connect": "Keine Antwort vom CUL. Port prüfen und sicherstellen, dass FHEM ihn nicht belegt." },
+    "abort": { "already_configured": "Dieser Port ist bereits eingerichtet." }
+  }
+}
