@@ -5,6 +5,12 @@ Empfängt FS20-Taster über einen **CUL (culfw, 868 MHz)** direkt in Home Assist
 Jeder Taster (Hauscode + Adresse) wird beim ersten Tastendruck als Gerät mit einer
 **Event-Entität** angelegt.
 
+> [!WARNING]
+> **Hinweis zu diesem Projekt**
+> Diese Integration wurde vollständig mit Hilfe von KI (Claude von Anthropic) erstellt.
+> Ich übernehme **keinen Support**: Issues, Pull Requests und Fragen werden möglicherweise nicht beantwortet.
+> Die Nutzung erfolgt auf eigene Gefahr und ohne jegliche Gewährleistung oder Haftung.
+
 ## Installation
 
 ### Über HACS (empfohlen)
@@ -66,3 +72,8 @@ logger:
   logs:
     custom_components.cul_fs20: debug
 ```
+
+## Haftungsausschluss und Support
+Dieses Projekt wurde mit KI erstellt und wird ohne Gewähr bereitgestellt. Es gibt keinen Support,
+keine Zusicherung auf Fehlerbehebung oder Weiterentwicklung. Du kannst den Code frei nutzen, anpassen
+und forken (siehe `LICENSE`).
