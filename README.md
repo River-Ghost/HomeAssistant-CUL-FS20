@@ -9,7 +9,7 @@ Jeder Taster (Hauscode + Adresse) wird beim ersten Tastendruck automatisch als G
 
 ### Über HACS (empfohlen)
 1. HACS → ⋮ → *Benutzerdefinierte Repositories*
-2. URL `https://github.com/DEIN_USER/DEIN_REPO`, Typ **Integration**
+2. URL `[https://github.com/River-Ghost/HomeAssistant-CUL-FS20]`, Typ **Integration**
 3. „CUL FS20" installieren und Home Assistant neu starten
 4. *Einstellungen → Geräte & Dienste → Integration hinzufügen → CUL FS20*
 
